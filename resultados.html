@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closet Awards 2026 · Resultados</title>
+<meta name="claude:search" content="Resultados de los Closet Awards 2026: ganadores, podios y recuento de cada categoría. Página oscura y dorada de gala de premios, con filtros por sección.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a14;--card:#17121f;--line:#2e2540;--ink:#f6f1e7;--mute:#a69cb8;--gold:#f2c14e;--silver:#cfd3dc;--bronze:#d08a57}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.win{font-family:'Playfair Display',Georgia,serif}
+main{max-width:1000px;margin:auto;padding:0 16px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{text-align:center;padding:64px 16px 32px;background:radial-gradient(ellipse at 50% -10%,#5b3a8a 0%,transparent 65%)}
+header h1{font-size:clamp(42px,10vw,88px);font-weight:900;line-height:1;background:linear-gradient(100deg,#b8862b,#ffe7a3,#f2c14e,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1 img{display:block;width:min(560px,100%);margin:auto}
+header p{color:var(--mute);margin-top:12px;letter-spacing:.08em}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+nav button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:9px 18px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1200}
+</style>
+<header><h1><img src="t/logo.png" alt="The Closet Awards"></h1><p>2026 EDITION</p><p>RESULTADOS OFICIALES · <span id="nv"></span> VOTOS · <span id="nc"></span> CATEGORÍAS</p>
+<nav><button data-f="all" aria-pressed="true">Todo</button><button data-f="top">Grandes premios</button><button data-f="mom">Momentos</button><button data-f="gen">El grupo</button><button data-f="emp">Desempates</button></nav></header>
+<main>
+<style>
+section{margin-top:40px}section h2{font-size:28px;margin-bottom:16px}
+.big{background:linear-gradient(180deg,#221a33,var(--card));border:1px solid var(--line);border-radius:20px;padding:24px 14px;margin-bottom:16px;text-align:center}
+.big.mvp{border-color:var(--gold);box-shadow:0 0 50px #f2c14e30}
+.big h3{font-size:24px;color:var(--gold)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:20px}
+.step{flex:1;max-width:220px;min-width:0;order:var(--o)}
+.step .who{font:900 clamp(16px,4vw,26px) 'Playfair Display',serif;margin-bottom:6px;overflow-wrap:anywhere}
+.step .box{height:var(--h);border-radius:12px 12px 0 0;background:var(--c);color:#161018;display:flex;flex-direction:column;justify-content:center;font-weight:600}
+.step .box b{font-size:28px;font-weight:800}
+.rest{color:var(--mute);margin-top:14px;font-size:14px}
+.tro{display:block;width:100%;max-width:300px;aspect-ratio:1;margin:12px auto;border-radius:14px;background:#000}
+.gift{margin-top:24px;border-color:var(--gold);box-shadow:0 0 50px #f2c14e30}.gift h2{font-size:28px;color:var(--gold)}
+.places{font:800 20px Inter,sans-serif;margin:0 0 14px;line-height:1.7}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+</style>
+<div class="big gift"><h2>Un regalo para todos</h2><div id="gift"></div></div>
+<section data-s="top"><h2>Grandes premios</h2><div id="top"></div></section>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.card h3{font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.win{font-size:28px;font-weight:900;color:var(--gold);margin:6px 0 14px;line-height:1.15;overflow-wrap:anywhere}
+.tie{font:600 11px Inter,sans-serif;border:1px solid var(--gold);border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.row{margin-top:8px;font-size:13px}.row div{display:flex;justify-content:space-between;gap:10px}
+.row i{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:3px}
+.row i u{display:block;height:100%;border-radius:6px;background:#8b6fc0}.row.w i u{background:var(--gold)}
+</style>
+<style>
+.cands{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cands button,.timer{font:800 18px Inter,sans-serif;color:var(--ink);background:#221a33;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer}
+.cands button[aria-pressed=true]{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+.timer{font-size:14px;width:100%}
+.hint{color:var(--mute);margin-bottom:14px}
+</style>
+<section data-s="emp" hidden><h2>Desempates</h2><p class="hint">Cada empatado se defiende, se vota en papelitos y aquí se toca el nombre del ganador.</p><div class="grid" id="emp"></div></section>
+<section data-s="mom"><h2>Momentos del año</h2><div class="grid" id="mom"></div></section>
+<section data-s="gen"><h2>El grupo</h2><div class="grid" id="gen"></div></section>
+</main>
+<script>
+const D={"voters": 7, "cats": [{"n": 1, "t": "El más suertudo", "unit": "votos", "note": "", "r": [["Urko", 3], ["Adrian", 2], ["Samuel", 2]]}, {"n": 2, "t": "El que menos ha ligado", "unit": "votos", "note": "", "r": [["Danel", 3], ["Jan", 3], ["Adrian", 1]]}, {"n": 3, "t": "El más irresponsable", "unit": "votos", "note": "", "r": [["Urko", 4], ["Eneko", 1], ["Ismene", 1], ["Samuel", 1]]}, {"n": 4, "t": "El más honesto", "unit": "votos", "note": "", "r": [["Adrian", 3], ["Danel", 2], ["Ismene", 1], ["Jan", 1]]}, {"n": 5, "t": "El más sabio", "unit": "votos", "note": "", "r": [["Adrian", 2], ["Ismene", 2], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 6, "t": "El alma de la fiesta", "unit": "votos", "note": "", "r": [["Adrian", 2], ["Danel", 2], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 7, "t": "El que siempre llega tarde", "unit": "votos", "note": "", "r": [["Samuel", 4], ["Adrian", 1], ["Uhaitz", 1], ["Urko", 1]]}, {"n": 8, "t": "Quejica del año", "unit": "votos", "note": "", "r": [["Ismene", 3], ["Eneko", 2], ["Urko", 2]]}, {"n": 9, "t": "El/La excusas", "unit": "votos", "note": "", "r": [["Eneko", 4], ["Urko", 2], ["Uhaitz", 1]]}, {"n": 10, "t": "El gafe", "unit": "votos", "note": "", "r": [["Samuel", 6], ["Ismene", 1]]}, {"n": 11, "t": "Desaparecido del año", "unit": "votos", "note": "", "r": [["Eneko", 5], ["Uhaitz", 2]]}, {"n": 12, "t": "El que siempre está cuando se le necesita", "unit": "votos", "note": "", "r": [["Danel", 4], ["Adrian", 1], ["Samuel", 1], ["Urko", 1]]}, {"n": 13, "t": "Correa del año", "unit": "votos", "note": "", "r": [["Eneko", 3], ["Samuel", 3], ["Adrian", 1]]}, {"n": 14, "t": "El que no sabe guardar un secreto", "unit": "votos", "note": "", "r": [["Danel", 3], ["Urko", 3], ["Samuel", 1]]}, {"n": 15, "t": "El más gracioso", "unit": "votos", "note": "", "r": [["Adrian", 4], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 16, "t": "El que siempre cancela los planes", "unit": "votos", "note": "", "r": [["Urko", 6], ["Eneko", 1]]}, {"n": 17, "t": "El que más mensajes deja en visto", "unit": "votos", "note": "", "r": [["Jan", 2], ["Samuel", 2], ["Uhaitz", 2], ["Eneko", 1]]}, {"n": 18, "t": "El mejor consejero", "unit": "votos", "note": "", "r": [["Adrian", 3], ["Danel", 2], ["Ismene", 1], ["Uhaitz", 1]]}, {"n": 19, "t": "El que abandona la llamada sin despedirse", "unit": "votos", "note": "", "r": [["Jan", 6], ["Samuel", 1]]}, {"n": 20, "t": "El que más veces ha dicho algo fuera de lugar", "unit": "votos", "note": "", "r": [["Ismene", 2], ["Urko", 2], ["Adrian", 1], ["Danel", 1], ["Eneko", 1]]}, {"n": 21, "t": "El que más se mete al Discord", "unit": "votos", "note": "", "r": [["Danel", 3], ["Ismene", 3], ["Adrian", 1]]}, {"n": 22, "t": "El que se duerme en llamada", "unit": "votos", "note": "", "r": [["Ismene", 7]]}, {"n": 23, "t": "Juego del año", "unit": "votos", "note": "", "r": [["3on3 Freestyle", 2], ["Dead By Daylight", 1], ["Fall Guys", 1], ["Fortnite", 1], ["Peak", 1], ["RE Requiem", 1]]}, {"n": 24, "t": "La persona con mayor desarrollo de personaje", "unit": "votos", "note": "", "r": [["Samuel", 2], ["Urko", 2], ["Adrian", 1], ["Danel", 1], ["Ismene", 1]]}, {"n": 25, "t": "El mejor momento", "unit": "votos", "note": "6 de 7 contestaron", "r": [["Barcelona", 2], ["Cuando Ismene se cabrea y quiere tener atención.", 1], ["Uhaitz chimpaceando para coger el balon", 1], ["Viaje a Noja", 1], ["cumples de danel", 1]]}, {"n": 26, "t": "El plot twist del año", "unit": "votos", "note": "6 de 7 contestaron", "r": [["Samuel vuelve con Yara", 4], ["Eneko con novia", 1], ["La vuelta de Ismene al lesbianismo", 1]]}, {"n": 27, "t": "Clip del año", "unit": "puntos", "note": "5 rankings · 5, 4, 3, 2 y 1 puntos según el puesto", "r": [["Clip #33", 12], ["Clip #12", 9], ["Clip #10", 8], ["Clip #38", 7], ["Clip #45", 7], ["Clip #30", 6], ["Clip #11", 4], ["Clip #29", 4], ["Clip #6", 4], ["Clip #23", 3], ["Clip #44", 3], ["Clip #22", 2], ["Clip #26", 2], ["Clip #57", 2], ["Clip #27", 1], ["Clip #46", 1]]}, {"n": 28, "t": "El mejor dúo del grupo", "unit": "votos", "note": "", "r": [["Danel y Ismene", 3], ["Adrian y Uhaitz", 2], ["Danel y Urko", 2]]}, {"n": 29, "t": "Decepción del año", "unit": "votos", "note": "", "r": [["Eneko", 3], ["Ismene", 2], ["Samuel", 2]]}, {"n": 30, "t": "Stickers del año", "unit": "puntos", "note": "5 rankings · 3, 2 y 1 puntos. Aparte: «Bocina con 4K», nombrado en 2 votos sin número", "r": [["Sticker #4", 11], ["Sticker #6", 8], ["Sticker #2", 7], ["Sticker #8", 3], ["Sticker #10", 1]]}, {"n": 31, "t": "MVP del año", "unit": "votos", "note": "", "r": [["Danel", 3], ["Urko", 2], ["Adrian", 1], ["Samuel", 1]]}]};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const u=(c,v)=>v===1?c.unit.slice(0,-1):c.unit;
+document.getElementById('nv').textContent=D.voters;document.getElementById('nc').textContent=D.cats.length;
+function podium(c){
+  const box=el('div','big'+(c.n===31?' mvp':''));box.append(el('h3',null,(c.n===31?'👑 ':'')+c.t));
+  const levels=[...new Set(c.r.map(x=>x[1]))].slice(0,3),pod=el('div','pod');
+  levels.forEach((v,i)=>{const s=el('div','step');s.style.setProperty('--o',[2,1,3][i]);
+    const who=el('div','who');c.r.filter(x=>x[1]===v).forEach(x=>who.append(el('div',null,x[0])));
+    const b=el('div','box');b.style.setProperty('--h',[140,105,80][i]+'px');b.style.setProperty('--c',['var(--gold)','var(--silver)','var(--bronze)'][i]);
+    b.append(el('b',null,i+1+'º'),el('span',null,v+' '+u(c,v)));s.append(who,b);pod.append(s)});
+  if(T.includes(c.n))box.append(trophy(c.n));
+  box.append(pod);
+  const rest=c.r.filter(x=>!levels.includes(x[1]));
+  if(rest.length)box.append(el('p','rest',rest.map(x=>x[0]+' ('+x[1]+')').join(' · ')));
+  if(c.note)box.append(el('p','note',c.note));return box}
+function card(c){
+  const a=el('article','card');a.dataset.n=c.n;a.append(el('h3',null,c.n+' · '+c.t));
+  const max=c.r[0][1],winners=c.r.filter(x=>x[1]===max),w=el('div','win');
+  if(max===1&&winners.length>2)w.textContent='Sin ganador claro';
+  else{w.textContent=winners.map(x=>x[0]).join(' / ');if(winners.length>1)w.append(el('span','tie','empate'))}
+  a.append(w);
+  if(T.includes(c.n))a.append(trophy(c.n));
+  c.r.forEach(([n,v])=>{const r=el('div','row'+(v===max?' w':'')),t=el('div');t.append(el('span',null,n),el('b',null,v));
+    const bar=el('i'),f=el('u');f.style.width=v/max*100+'%';bar.append(f);r.append(t,bar);a.append(r)});
+  if(c.note)a.append(el('p','note',c.note));return a}
+const T=[1,5,7,11,13,15,17,20,22,28,31];
+function trophy(n){const v=el('video','tro');v.src='t/'+n+'.mp4';v.poster='t/'+n+'.jpg';v.muted=v.loop=v.playsInline=true;v.preload='none';v.setAttribute('aria-label','Trofeo');
+  v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();io.observe(v);return v}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.25});
+const by=n=>D.cats.find(c=>c.n===n),big=[31,27,30],mom=[23,24,25,26,28,29];
+document.getElementById('gift').append(trophy('all'));
+big.forEach(n=>document.getElementById('top').append(podium(by(n))));
+mom.forEach(n=>document.getElementById('mom').append(card(by(n))));
+D.cats.filter(c=>!big.includes(c.n)&&!mom.includes(c.n)).forEach(c=>document.getElementById('gen').append(card(c)));
+const tied=D.cats.filter(c=>c.r.length>1&&c.r[0][1]===c.r[1][1]);
+const FINAL={2:'Danel',5:'Adrian',6:'Danel',13:'Samuel',14:'Danel',17:'Samuel',20:'Urko',21:'Danel',24:'Urko'};
+const PODIUM={5:[['🥈 2º','Uhaitz','var(--silver)'],['🥉 3º','Ismene','var(--bronze)']],13:[['🥈 2º','Eneko','var(--silver)']],14:[['🥈 2º','Urko','var(--silver)']],17:[['🥈 2º','Uhaitz','var(--silver)'],['🥉 3º','Jan','var(--bronze)']]};
+let picks={};try{picks=JSON.parse(localStorage.getItem('ca26-ties'))||{}}catch(e){}
+Object.assign(picks,FINAL);
+function paint(c){
+  const w=document.querySelector('article[data-n="'+c.n+'"] .win'),names=c.r.filter(x=>x[1]===c.r[0][1]).map(x=>x[0]),p=picks[c.n];
+  const ok=names.includes(p);w.textContent=ok?p:names.join(' / ');w.append(el('span','tie',ok?'ganado en desempate':'empate'));
+  if(ok)w.parentNode.querySelectorAll('.row').forEach(r=>r.classList.toggle('w',r.querySelector('span').textContent===p));
+  document.querySelectorAll('#emp [data-c="'+c.n+'"]').forEach(b=>b.setAttribute('aria-pressed',b.textContent===p))}
+tied.forEach(c=>{
+  const a=el('article','card');a.append(el('h3',null,c.n+' · '+c.t));const box=el('div','cands');
+  c.r.filter(x=>x[1]===c.r[0][1]).forEach(([n])=>{const b=el('button',null,n);b.dataset.c=c.n;b.disabled=c.n in FINAL;
+    b.onclick=()=>{if(picks[c.n]===n)delete picks[c.n];else picks[c.n]=n;try{localStorage.setItem('ca26-ties',JSON.stringify(picks))}catch(e){}paint(c)};box.append(b)});
+  const t=el('button','timer','⏱ 30 segundos para defenderse');let id;
+  t.onclick=()=>{clearInterval(id);let k=30;t.textContent=k+' s';id=setInterval(()=>{t.textContent=--k>0?k+' s':'¡Tiempo! Repetir';if(k<=0)clearInterval(id)},1000)};
+  a.append(box);if(!(c.n in FINAL))a.append(t);document.getElementById('emp').append(a);paint(c);
+  if(PODIUM[c.n])[a,document.querySelector('article[data-n="'+c.n+'"]')].forEach(card=>{
+    const list=el('div','places');PODIUM[c.n].forEach(([place,name,color])=>{const p=el('div',null,place+' '+name);p.style.color=color;list.append(p)});
+    card.querySelector('h3').nextElementSibling.after(list)})});
+function filter(f){
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  document.querySelectorAll('section').forEach(s=>s.hidden=f==='all'?s.dataset.s==='emp':s.dataset.s!==f);
+  document.querySelector('.gift').hidden=f==='emp'}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
+const fromHash=()=>filter(location.hash==='#empates'?'emp':'all');addEventListener('hashchange',fromHash);fromHash();
+</script><a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#f2c14e;color:#1a1200;font:700 14px system-ui;padding:10px 16px;border-radius:99px;text-decoration:none">← La gala</a>
+</body></html>
