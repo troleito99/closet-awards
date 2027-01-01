@@ -21,7 +21,7 @@ nav button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card
 nav button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1200}
 </style>
 <header><h1><img src="t/logo.png" alt="The Closet Awards"></h1><p>2026 EDITION</p><p>RESULTADOS OFICIALES · <span id="nv"></span> VOTOS · <span id="nc"></span> CATEGORÍAS</p>
-<nav><button data-f="all" aria-pressed="true">Todo</button><button data-f="top">Grandes premios</button><button data-f="mom">Momentos</button><button data-f="gen">El grupo</button><button data-f="emp">Desempates</button></nav></header>
+<nav><button data-f="all" aria-pressed="true">Todo</button><button data-f="per">Por persona</button><button data-f="top">Grandes premios</button><button data-f="mom">Momentos</button><button data-f="gen">El grupo</button><button data-f="emp">Desempates</button></nav></header>
 <main>
 <style>
 section{margin-top:40px}section h2{font-size:28px;margin-bottom:16px}
@@ -61,6 +61,7 @@ section{margin-top:40px}section h2{font-size:28px;margin-bottom:16px}
 <section data-s="emp" hidden><h2>Desempates</h2><p class="hint">Cada empatado se defiende, se vota en papelitos y aquí se toca el nombre del ganador.</p><div class="grid" id="emp"></div></section>
 <section data-s="mom"><h2>Momentos del año</h2><div class="grid" id="mom"></div></section>
 <section data-s="gen"><h2>El grupo</h2><div class="grid" id="gen"></div></section>
+<section data-s="per" hidden><h2>Cada ganador</h2><p class="hint">Toca un nombre para ver sus premios.</p><div class="cands" id="names"></div><div class="grid" id="mine"></div></section>
 </main>
 <script>
 const D={"voters": 7, "cats": [{"n": 1, "t": "El más suertudo", "unit": "votos", "note": "", "r": [["Urko", 3], ["Adrian", 2], ["Samuel", 2]]}, {"n": 2, "t": "El que menos ha ligado", "unit": "votos", "note": "", "r": [["Danel", 3], ["Jan", 3], ["Adrian", 1]]}, {"n": 3, "t": "El más irresponsable", "unit": "votos", "note": "", "r": [["Urko", 4], ["Eneko", 1], ["Ismene", 1], ["Samuel", 1]]}, {"n": 4, "t": "El más honesto", "unit": "votos", "note": "", "r": [["Adrian", 3], ["Danel", 2], ["Ismene", 1], ["Jan", 1]]}, {"n": 5, "t": "El más sabio", "unit": "votos", "note": "", "r": [["Adrian", 2], ["Ismene", 2], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 6, "t": "El alma de la fiesta", "unit": "votos", "note": "", "r": [["Adrian", 2], ["Danel", 2], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 7, "t": "El que siempre llega tarde", "unit": "votos", "note": "", "r": [["Samuel", 4], ["Adrian", 1], ["Uhaitz", 1], ["Urko", 1]]}, {"n": 8, "t": "Quejica del año", "unit": "votos", "note": "", "r": [["Ismene", 3], ["Eneko", 2], ["Urko", 2]]}, {"n": 9, "t": "El/La excusas", "unit": "votos", "note": "", "r": [["Eneko", 4], ["Urko", 2], ["Uhaitz", 1]]}, {"n": 10, "t": "El gafe", "unit": "votos", "note": "", "r": [["Samuel", 6], ["Ismene", 1]]}, {"n": 11, "t": "Desaparecido del año", "unit": "votos", "note": "", "r": [["Eneko", 5], ["Uhaitz", 2]]}, {"n": 12, "t": "El que siempre está cuando se le necesita", "unit": "votos", "note": "", "r": [["Danel", 4], ["Adrian", 1], ["Samuel", 1], ["Urko", 1]]}, {"n": 13, "t": "Correa del año", "unit": "votos", "note": "", "r": [["Eneko", 3], ["Samuel", 3], ["Adrian", 1]]}, {"n": 14, "t": "El que no sabe guardar un secreto", "unit": "votos", "note": "", "r": [["Danel", 3], ["Urko", 3], ["Samuel", 1]]}, {"n": 15, "t": "El más gracioso", "unit": "votos", "note": "", "r": [["Adrian", 4], ["Uhaitz", 2], ["Urko", 1]]}, {"n": 16, "t": "El que siempre cancela los planes", "unit": "votos", "note": "", "r": [["Urko", 6], ["Eneko", 1]]}, {"n": 17, "t": "El que más mensajes deja en visto", "unit": "votos", "note": "", "r": [["Jan", 2], ["Samuel", 2], ["Uhaitz", 2], ["Eneko", 1]]}, {"n": 18, "t": "El mejor consejero", "unit": "votos", "note": "", "r": [["Adrian", 3], ["Danel", 2], ["Ismene", 1], ["Uhaitz", 1]]}, {"n": 19, "t": "El que abandona la llamada sin despedirse", "unit": "votos", "note": "", "r": [["Jan", 6], ["Samuel", 1]]}, {"n": 20, "t": "El que más veces ha dicho algo fuera de lugar", "unit": "votos", "note": "", "r": [["Ismene", 2], ["Urko", 2], ["Adrian", 1], ["Danel", 1], ["Eneko", 1]]}, {"n": 21, "t": "El que más se mete al Discord", "unit": "votos", "note": "", "r": [["Danel", 3], ["Ismene", 3], ["Adrian", 1]]}, {"n": 22, "t": "El que se duerme en llamada", "unit": "votos", "note": "", "r": [["Ismene", 7]]}, {"n": 23, "t": "Juego del año", "unit": "votos", "note": "", "r": [["3on3 Freestyle", 2], ["Dead By Daylight", 1], ["Fall Guys", 1], ["Fortnite", 1], ["Peak", 1], ["RE Requiem", 1]]}, {"n": 24, "t": "La persona con mayor desarrollo de personaje", "unit": "votos", "note": "", "r": [["Samuel", 2], ["Urko", 2], ["Adrian", 1], ["Danel", 1], ["Ismene", 1]]}, {"n": 25, "t": "El mejor momento", "unit": "votos", "note": "6 de 7 contestaron", "r": [["Barcelona", 2], ["Cuando Ismene se cabrea y quiere tener atención.", 1], ["Uhaitz chimpaceando para coger el balon", 1], ["Viaje a Noja", 1], ["cumples de danel", 1]]}, {"n": 26, "t": "El plot twist del año", "unit": "votos", "note": "6 de 7 contestaron", "r": [["Samuel vuelve con Yara", 4], ["Eneko con novia", 1], ["La vuelta de Ismene al lesbianismo", 1]]}, {"n": 27, "t": "Clip del año", "unit": "puntos", "note": "5 rankings · 5, 4, 3, 2 y 1 puntos según el puesto", "r": [["Clip #33", 12], ["Clip #12", 9], ["Clip #10", 8], ["Clip #38", 7], ["Clip #45", 7], ["Clip #30", 6], ["Clip #11", 4], ["Clip #29", 4], ["Clip #6", 4], ["Clip #23", 3], ["Clip #44", 3], ["Clip #22", 2], ["Clip #26", 2], ["Clip #57", 2], ["Clip #27", 1], ["Clip #46", 1]]}, {"n": 28, "t": "El mejor dúo del grupo", "unit": "votos", "note": "", "r": [["Danel y Ismene", 3], ["Adrian y Uhaitz", 2], ["Danel y Urko", 2]]}, {"n": 29, "t": "Decepción del año", "unit": "votos", "note": "", "r": [["Eneko", 3], ["Ismene", 2], ["Samuel", 2]]}, {"n": 30, "t": "Stickers del año", "unit": "puntos", "note": "5 rankings · 3, 2 y 1 puntos. Aparte: «Bocina con 4K», nombrado en 2 votos sin número", "r": [["Sticker #4", 11], ["Sticker #6", 8], ["Sticker #2", 7], ["Sticker #8", 3], ["Sticker #10", 1]]}, {"n": 31, "t": "MVP del año", "unit": "votos", "note": "", "r": [["Danel", 3], ["Urko", 2], ["Adrian", 1], ["Samuel", 1]]}]};
@@ -121,8 +122,21 @@ tied.forEach(c=>{
     card.querySelector('h3').nextElementSibling.after(list)})});
 function filter(f){
   document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
-  document.querySelectorAll('section').forEach(s=>s.hidden=f==='all'?s.dataset.s==='emp':s.dataset.s!==f);
-  document.querySelector('.gift').hidden=f==='emp'}
+  document.querySelectorAll('section').forEach(s=>s.hidden=f==='all'?['emp','per'].includes(s.dataset.s):s.dataset.s!==f);
+  document.querySelector('.gift').hidden=f==='emp'||f==='per'}
+const won={};
+D.cats.filter(c=>![23,25,26,27,30].includes(c.n)).forEach(c=>{
+  const top=c.r.filter(x=>x[1]===c.r[0][1]).map(x=>x[0]);
+  (FINAL[c.n]?[FINAL[c.n]]:top).forEach(w=>w.split(' y ').forEach(p=>(won[p]=won[p]||[]).push(c)))});
+const people=Object.keys(won).sort((a,b)=>won[b].length-won[a].length||a.localeCompare(b));
+function person(p){
+  document.querySelectorAll('#names button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  document.getElementById('mine').replaceChildren(...won[p].map(c=>{
+    const a=el('article','card');a.append(el('h3',null,c.t),el('div','win',p));
+    if(T.includes(c.n)){const i=el('img','tro');i.src='t/'+c.n+'.jpg';i.alt='Trofeo';a.append(i)}
+    return a}))}
+people.forEach(p=>{const b=el('button',null,p+' · '+won[p].length);b.dataset.p=p;b.onclick=()=>person(p);document.getElementById('names').append(b)});
+person(people[0]);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>filter(b.dataset.f));
 const fromHash=()=>filter(location.hash==='#empates'?'emp':'all');addEventListener('hashchange',fromHash);fromHash();
 </script><a href="index.html" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#f2c14e;color:#1a1200;font:700 14px system-ui;padding:10px 16px;border-radius:99px;text-decoration:none">← La gala</a>
