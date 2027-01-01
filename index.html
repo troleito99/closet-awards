@@ -570,11 +570,22 @@ li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
 <style>footer{text-align:center;padding-top:24px;color:var(--gold);font-style:italic;font-size:20px}</style>
 <section id="galeria">
   <h2>Fotos</h2>
-  <div id="fotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:16px"></div>
+  <div id="fotos" tabindex="0" style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:16px;background:#000;border-radius:14px"></div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:12px">
+    <button type="button" id="prev" aria-label="Foto anterior">‹</button><span id="cont" aria-live="polite"></span><button type="button" id="next" aria-label="Foto siguiente">›</button>
+  </div>
+  <style>#fotos::-webkit-scrollbar{display:none}#prev,#next{width:48px;height:48px;border-radius:50%;border:1px solid #e8c261;background:#17141f;color:#e8c261;font-size:28px;line-height:1;cursor:pointer}</style>
 </section>
 <script>
-for(let n=1;n<=12;n++){const i=new Image();i.alt='Foto '+n+' de la gala';i.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px';
+for(let n=1;n<=12;n++){const i=new Image();i.alt='Foto '+n+' de la gala';i.style.cssText='flex:0 0 100%;width:100%;height:70vh;object-fit:contain;scroll-snap-align:center';
   const u=['closet%20awards%20fotos/'+n+'.jpg.jpeg','closet%20awards%20fotos/'+n+'.jpg','fotos/'+n+'.jpg'];i.onerror=()=>u.length?i.src=u.shift():i.remove();i.src=u.shift();document.getElementById('fotos').append(i)}
+const car=document.getElementById('fotos');
+const pos=()=>Math.round(car.scrollLeft/(car.clientWidth||1));
+const cuenta=()=>document.getElementById('cont').textContent=car.children.length?(pos()+1)+' / '+car.children.length:'';
+const ir=d=>{const t=car.children.length;if(t)car.scrollTo({left:((pos()+d+t)%t)*car.clientWidth,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>ir(-1);document.getElementById('next').onclick=()=>ir(1);
+car.addEventListener('scroll',cuenta);car.addEventListener('load',cuenta,true);
+new MutationObserver(cuenta).observe(car,{childList:true});cuenta();
 </script>
 <footer class="big">La gala termina, el salseo continúa.</footer>
 </main>
