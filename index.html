@@ -80,6 +80,8 @@ footer{margin-top:40px}
 @media(max-width:560px){main{padding:0 15px 42px}.main-nav{width:100%;gap:0;top:6px}.main-nav a{padding:9px 10px;font-size:9px}.category-tools{align-items:stretch;flex-direction:column}.search-wrap{width:100%}.category-grid,.winners-grid{grid-template-columns:1fr}.award-card{min-height:220px}.catalog-section,.winners-section{padding-top:35px}.section-heading h2{font-size:34px}}
 </style>
 
+<style>.award-card .award-info,.award-card .card-bottom,.award-card .editor,.admin-note{display:none!important}.award-card{min-height:0!important}</style>
+<style>#ganadores{display:none!important}</style>
 </head>
 <body>
 <main id="inicio">
@@ -97,7 +99,7 @@ h1{margin:0}
   <div class="facts"><span>28 de diciembre · 18:00</span><span>31 premios</span></div>
 </header>
 <nav class="main-nav" aria-label="Navegación principal">
-  <a href="#inicio">INICIO</a><a href="#categorias">CATEGORÍAS</a><a href="#ganadores">GANADORES</a><a href="#programa">LA GALA</a>
+  <a href="#inicio">INICIO</a><a href="#categorias">CATEGORÍAS</a><a href="resultados.html">GANADORES</a><a href="#programa">LA GALA</a>
 </nav>
 <style>
 .count{margin:0 0 28px;text-align:center}
@@ -601,7 +603,7 @@ li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
 const meta=Date.parse('2026-12-28T18:00:00+01:00');
 function tic(){
   const r=Math.floor((meta-Date.now())/1000);
-  if(r<=0){document.getElementById('count').innerHTML='<div class="live">¡La gala ya ha empezado! 🏆</div>';clearInterval(t);return}
+  if(r<=0){document.getElementById('count').innerHTML='<div class="live">¡Hasta el año que viene! 🏆</div>';clearInterval(t);return}
   const v={d:Math.floor(r/86400),h:Math.floor(r/3600)%24,m:Math.floor(r/60)%60,s:r%60};
   for(const k in v)document.getElementById(k).textContent=String(v[k]).padStart(2,'0');
 }
@@ -678,5 +680,6 @@ const t=setInterval(tic,1000);tic();
 </script>
 
 <a href="resultados.html" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#f2c14e;color:#1a1200;font:700 14px system-ui;padding:10px 16px;border-radius:99px;text-decoration:none">🏆 Ver resultados</a>
+<p style="text-align:center;padding:24px 16px 80px;margin:0;color:#bdb2c9;font-size:13px;letter-spacing:.08em">Hecho por Urko</p>
 </body>
 </html>
